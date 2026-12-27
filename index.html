@@ -356,6 +356,8 @@
     b.onclick = () => openSheet(b.dataset.title, b.dataset.text, false);
   });
   $('close').onclick = closeSheet;
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
 
   let savedTheme = 'green';
   try { savedTheme = localStorage.getItem('dildojb_theme') || 'green'; } catch (_) {}
@@ -416,11 +418,11 @@
     setTimeout(() => {
       stage.classList.remove('active');
       jbBtn.style.visibility = '';
-    }, 350);
+    }, 520);
   };
 
   jbBtn.onclick = () => {
-    if (jbTimer) clearInterval(jbTimer);
+    if (jbTimer) return;
 
     const rect = jbBtn.getBoundingClientRect();
     stage.setAttribute('data-theme', phone.getAttribute('data-theme') || 'green');
